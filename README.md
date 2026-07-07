@@ -1,6 +1,6 @@
-# Claude Attention
+# Attention
 
-A tiny native macOS menu-bar app that tracks which [Claude Code](https://claude.com/claude-code)
+A tiny native macOS menu-bar app — an attention hub. It tracks which [Claude Code](https://claude.com/claude-code)
 sessions need your attention — and replaces notification banners with something
 better: a draggable corner **knob** with a radial fan of session **chips**.
 
@@ -46,7 +46,7 @@ curl -fsSL https://raw.githubusercontent.com/moxordo/claude-attention/main/unins
 ## How it works
 
 ```
-Claude Code hooks (settings.json)          Claude Attention.app
+Claude Code hooks (settings.json)          Attention.app
 ────────────────────────────────           ───────────────────────────────
 Notification  ──┐                          watches ~/.claude/attention/
 Stop          ──┤→ attention.sh ──writes──→  <session_id>.json
@@ -116,9 +116,11 @@ id to activate on click. Delete the file to dismiss.
 ## Tips
 
 - **Duplicate notifications from your terminal?** Claude Code also sends
-  notifications through the terminal itself (OSC escape → e.g. Ghostty posts
-  its own banner). To make Claude Attention the single source:
-  `claude config set -g preferredNotifChannel notifications_disabled`
+  desktop notifications through the terminal itself — its `preferredNotifChannel`
+  setting defaults to `auto`, which posts native banners via iTerm2, Ghostty,
+  and Kitty when the window is unfocused. To make Attention the single source,
+  add to `~/.claude/settings.json`:
+  `"preferredNotifChannel": "notifications_disabled"`
 - Debug log: `~/.claude/attention-app/app.log`
 - Rebuild after editing source: `bash app/build.sh`
 

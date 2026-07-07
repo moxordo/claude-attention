@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Claude Attention installer.
+# Attention installer.
 #
 #   curl -fsSL https://raw.githubusercontent.com/moxordo/claude-attention/main/install.sh | bash
 #
@@ -8,7 +8,7 @@
 # Gatekeeper. A locally built app has no quarantine flag and just runs.
 #
 # What it does:
-#   1. Builds Claude Attention.app -> ~/Applications
+#   1. Builds Attention.app -> ~/Applications
 #   2. Installs the hook script  -> ~/.claude/hooks/attention.sh
 #   3. Wires Notification/Stop/UserPromptSubmit/SessionEnd hooks into
 #      ~/.claude/settings.json (idempotent merge; backup written first)
@@ -40,7 +40,7 @@ else
 fi
 
 # 1. Build the app.
-say "Building Claude Attention.app (swiftc)"
+say "Building Attention.app (swiftc)"
 bash "$SRC/app/build.sh"
 
 # 2. Hook script.
@@ -67,7 +67,7 @@ jq --arg cmd "$CMD" '
 
 # 4. Smoke test: post a demo entry through the real hook path.
 say "Posting a test notification"
-printf '%s' '{"hook_event_name":"Notification","session_id":"install-test","message":"Claude Attention installed — drag me to the trash chip!","cwd":"'"$HOME"'","transcript_path":""}' \
+printf '%s' '{"hook_event_name":"Notification","session_id":"install-test","message":"Attention installed — drag me to the trash chip!","cwd":"'"$HOME"'","transcript_path":""}' \
   | "$HOME/.claude/hooks/attention.sh"
 
 [ -n "$CLEANUP" ] && rm -rf "$CLEANUP"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Removes Claude Attention: app, hook script, and settings.json wiring.
+# Removes Attention: app, hook script, and settings.json wiring.
 # Leaves ~/.claude/attention/ state and prefs.json in place (delete manually
 # if you want a clean slate).
 set -euo pipefail
@@ -7,10 +7,10 @@ set -euo pipefail
 say() { printf '\033[1;32m==>\033[0m %s\n' "$*"; }
 
 say "Stopping app"
-pkill -x ClaudeAttention 2>/dev/null || true
+pkill -x attention 2>/dev/null || true
 
-say "Removing ~/Applications/Claude Attention.app"
-rm -rf "$HOME/Applications/Claude Attention.app"
+say "Removing ~/Applications/Attention.app"
+rm -rf "$HOME/Applications/Attention.app"
 
 SETTINGS="$HOME/.claude/settings.json"
 CMD="~/.claude/hooks/attention.sh"

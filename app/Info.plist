@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleIdentifier</key>
-	<string>com.moxordo.claude-attention</string>
+	<string>com.moxordo.attention</string>
 	<key>CFBundleName</key>
-	<string>Claude Attention</string>
+	<string>Attention</string>
 	<key>CFBundleDisplayName</key>
-	<string>Claude Attention</string>
+	<string>Attention</string>
 	<key>CFBundleExecutable</key>
-	<string>ClaudeAttention</string>
+	<string>attention</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

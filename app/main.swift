@@ -2,7 +2,7 @@ import AppKit
 import ApplicationServices
 import QuartzCore
 
-// Claude Attention — menu bar app that surfaces Claude Code sessions needing input.
+// Attention — menu bar app that surfaces Claude Code sessions needing input.
 //
 // Data source: ~/.claude/attention/*.json, one file per session, written by
 // ~/.claude/hooks/attention.sh (Notification/Stop events) and removed by the
@@ -945,7 +945,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             button.image = symbol("checkmark.circle", "Sessions finished")
             button.title = " \(done)"
         } else {
-            button.image = symbol("sparkle", "Claude Attention")
+            button.image = symbol("sparkle", "Attention")
             button.title = ""
         }
         button.imagePosition = .imageLeading
@@ -980,7 +980,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         resetPos.isAlternate = true
         resetPos.target = self
         menu.addItem(resetPos)
-        menu.addItem(NSMenuItem(title: "Quit Claude Attention",
+        menu.addItem(NSMenuItem(title: "Quit Attention",
                                 action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 

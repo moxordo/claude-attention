@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Claude Code attention hook — feeds the "Claude Attention" menu bar app.
+# Claude Code attention hook — feeds the "Attention" menu bar app.
 # Wired (in ~/.claude/settings.json) to: Notification, Stop, UserPromptSubmit, SessionEnd.
 #
 # Maintains ~/.claude/attention/<session_id>.json — one file per session that
@@ -13,7 +13,7 @@ exec 1>/dev/null 2>&1
 
 input=$(cat)
 dir="$HOME/.claude/attention"
-app="$HOME/Applications/Claude Attention.app"
+app="$HOME/Applications/Attention.app"
 mkdir -p "$dir"
 
 event=$(printf '%s' "$input" | jq -r '.hook_event_name // empty')
@@ -74,7 +74,7 @@ jq -n \
   > "$file.tmp" && mv -f "$file.tmp" "$file"   # mv so the dir-watcher sees an event
 
 if [ -d "$app" ]; then
-  pgrep -xq ClaudeAttention || open -g "$app"
+  pgrep -xq attention || open -g "$app"
 else
   # App not built — fall back to the legacy osascript banner.
   esc() { printf '%s' "$1" | sed 's/"/\\"/g'; }

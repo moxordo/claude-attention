@@ -158,8 +158,20 @@ written first.
 
 ## 12. Known coexistence quirk
 
-Claude Code also notifies through the terminal itself (`preferredNotifChannel`
-auto → OSC escape → e.g. Ghostty posts its own native banner when unfocused).
-Those fire on their own schedule (notably turn-completion) independent of
-hooks. For a single source of truth:
-`claude config set -g preferredNotifChannel notifications_disabled`.
+Claude Code also notifies through the terminal itself: its
+`preferredNotifChannel` setting defaults to `auto`, which posts native
+desktop notifications via iTerm2, Ghostty, and Kitty when the window is
+unfocused. Those fire on their own schedule (notably turn-completion)
+independent of hooks — so you can see a bare "Ghostty" notification with no
+matching chip. For a single source of truth, set in `~/.claude/settings.json`:
+`"preferredNotifChannel": "notifications_disabled"`. (The old
+`claude config set` CLI for this no longer exists; it's a settings key now.)
+
+## 13. Naming
+
+The app began life as "Claude Attention". Once the file protocol made it a
+general-purpose attention hub — anything that writes a JSON file gets a chip —
+the bundle was rebranded to plain **Attention** (`com.moxordo.attention`,
+binary `attention`, `~/Applications/Attention.app`). The repo slug keeps the
+original name for URL stability; the Claude Code hook remains the flagship
+integration.
